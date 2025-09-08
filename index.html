@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>iPhone 13 — Activation Notice</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#10b981;--muted:#9ca3af;--glass:rgba(255,255,255,0.04)}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071028 0%, #071834 60%);display:flex;align-items:center;justify-content:center;padding:32px;color:#e6eef6}
+    .card{width:100%;max-width:820px;background:linear-gradient(180deg,var(--card),#071229);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.7);backdrop-filter:blur(6px)}
+    .row{display:flex;gap:20px;align-items:center}
+    .device{width:140px;height:280px;border-radius:28px;background:linear-gradient(180deg,#07152a,#0b2233);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -10px 30px rgba(0,0,0,0.6);position:relative}
+    .screen{width:108px;height:216px;background:linear-gradient(180deg,#052033,#0b2b3a);border-radius:18px;padding:14px;box-sizing:border-box;color:#dff5ee}
+    .check{width:64px;height:64px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:#052018;box-shadow:0 8px 18px rgba(16,185,129,0.18)}
+
+    h1{font-size:20px;margin:0 0 6px}
+    p.lead{margin:0;color:var(--muted)}
+    .meta{margin-top:18px;color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:10px;margin-top:18px}
+    .btn{background:var(--glass);color:inherit;border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#06a36f);color:#042116;border:none}
+    .steps{margin-top:18px;background:rgba(255,255,255,0.02);padding:14px;border-radius:12px}
+    .step{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+    .step strong{display:block}
+    footer{margin-top:18px;color:var(--muted);font-size:12px}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center}
+    .modal{background:#07172a;border-radius:12px;padding:20px;max-width:560px;width:92%;box-shadow:0 20px 60px rgba(2,6,23,0.7)}
+    .close{float:right;background:transparent;border:none;color:var(--muted);cursor:pointer}
+
+    @media (max-width:640px){.row{flex-direction:column;align-items:flex-start}.device{width:120px;height:240px}.screen{width:92px;height:184px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="row">
+      <div class="device" aria-hidden="true">
+        <div class="screen">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+            <div class="check">✓</div>
+            <div style="text-align:center;font-size:12px;margin-top:6px;color:#bfeedf">iPhone 13</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1">
+        <h1>Your iPhone 13 has been unlocked</h1>
+        <p class="lead">All technical issues have been resolved. The device is now registered as a new phone in the activation system.</p>
+
+        <div class="meta">Serial Number SN: <strong>VH3FPX12DW</strong> &nbsp; | &nbsp; IMEI: <strong>352257674370942</strong></div>
+
+        <div class="meta">What happens next: you only need to configure the iCloud (Apple ID) account and complete the on‑device setup to begin using the phone.</div>
+
+        <div class="actions">
+          <button class="btn primary" id="configureBtn">Configure iCloud</button>
+          <button class="btn" id="printBtn">Print / Save as PDF</button>
+          <button class="btn" id="copyBtn">Copy Message</button>
+        </div>
+
+        <div class="steps" aria-hidden="false">
+          <div style="font-weight:700;margin-bottom:8px">Quick setup steps</div>
+          <div class="step"><div style="width:28px;text-align:center;">1</div><div><strong>Power on</strong><div style="font-size:13px;color:var(--muted)">Swipe up and follow the on‑screen language and Wi‑Fi prompts.</div></div></div>
+          <div class="step"><div style="width:28px;text-align:center;">2</div><div><strong>Sign in to iCloud</strong><div style="font-size:13px;color:var(--muted)">When prompted enter your Apple ID and password. If you don't have one, create a new Apple ID.</div></div></div>
+          <div class="step"><div style="width:28px;text-align:center;">3</div><div><strong>Finish setup</strong><div style="font-size:13px;color:var(--muted)">Complete Face ID/Touch ID, privacy, and Apple Pay preferences as desired.</div></div></div>
+        </div>
+
+        <footer>
+          Note: This page is a notification only. No account credentials are required here — complete iCloud configuration directly on the device or in Apple's official settings app.
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" id="closeModal">✕</button>
+      <h2 id="modalTitle">Configure iCloud — suggested flow</h2>
+      <ol style="color:var(--muted);margin-top:10px">
+        <li>Open Settings → Sign in to your iPhone (or tap "Create Apple ID").</li>
+        <li>Enter Apple ID email and password, then complete two‑factor authentication if prompted.</li>
+        <li>In Settings → iCloud choose what to sync (Contacts, Photos, Backups).</li>
+        <li>Open the App Store and re‑download any apps you need.</li>
+      </ol>
+      <div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn" id="modalClose2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('configureBtn').addEventListener('click', ()=>{ modal.style.display='flex'; });
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.style.display='none'; });
+    document.getElementById('modalClose2').addEventListener('click', ()=>{ modal.style.display='none'; });
+
+    document.getElementById('printBtn').addEventListener('click', ()=>{ window.print(); });
+
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      const text = `Your iPhone 13 has been unlocked. All technical problems have been resolved. You just need to configure the iCloud account now because it is regarded as a new phone. SN: VH3FPX12DW | IMEI: 352257674370942`;
+      try{
+        await navigator.clipboard.writeText(text);
+        alert('Message copied to clipboard');
+      }catch(e){
+        prompt('Copy the message below:', text);
+      }
+    });
+  </script>
+</body>
+</html>
